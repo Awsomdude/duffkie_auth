@@ -31,8 +31,8 @@ class AuthProvider extends ChangeNotifier {
       debugPrint('Session check failed: $e');
     } finally {
       _isLoading = false;
-      notifyListeners();
       _isInitialized = true;
+      notifyListeners();
     }
   }
 
