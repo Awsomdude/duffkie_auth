@@ -14,7 +14,9 @@ class AuthProvider extends ChangeNotifier {
 
   AuthUser? _currentUser;
   bool _isLoading = false;
+  bool _isInitialized = false;
 
+  bool get isInitialized => _isInitialized;
   AuthUser? get currentUser => _currentUser;
   bool get isLoggedIn => _currentUser != null;
   bool get isLoading => _isLoading;
@@ -30,6 +32,7 @@ class AuthProvider extends ChangeNotifier {
     } finally {
       _isLoading = false;
       notifyListeners();
+      _isInitialized = true;
     }
   }
 
